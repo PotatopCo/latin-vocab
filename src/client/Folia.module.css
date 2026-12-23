@@ -1,0 +1,518 @@
+@font-face {
+  font-family: Vibes;
+  src: url(/GreatVibes-Regular.ttf);
+}
+* {
+  box-sizing: border-box;
+}
+:root {
+  --ink: #113c34;
+  --paper: #fff9ee;
+  --rule: #a7b2a2;
+  --rose: #efadbb;
+  --wash: #f9d9da;
+  --pond: #155453;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: #77929d;
+  background:
+    linear-gradient(#ebe7ed23, #ebe7ed23),
+    url(/pond.png) center center / cover fixed no-repeat;
+  color: var(--ink);
+  font:
+    17px/1.4 "Segoe UI",
+    sans-serif;
+  display: flow-root;
+}
+header,
+main,
+dialog {
+  background: var(--paper);
+  box-shadow: 0 7px 24px #14283b30;
+}
+header,
+nav,
+.row,
+.center,
+.switch,
+.checks {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+header {
+  height: 86px;
+  padding: 0 6%;
+  justify-content: space-between;
+}
+header strong {
+  font: 62px/1 Vibes;
+  padding-top: 10px;
+}
+nav {
+  gap: 3vw;
+}
+nav button {
+  font: clamp(31px, 2.6vw, 40px)/1.35 Vibes;
+  padding: 0 6px;
+}
+button,
+select,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  padding: 9px 12px;
+  max-width: 100%;
+}
+button,
+select {
+  cursor: pointer;
+}
+button {
+  font-weight: 500;
+}
+button:hover {
+  color: #a33556;
+}
+button:focus-visible,
+select:focus-visible {
+  outline: 2px solid #85689a;
+  outline-offset: 2px;
+}
+.switch .chosen span {
+  padding-bottom: 3px;
+  border-bottom: 4px solid var(--rose);
+}
+.active {
+  background: linear-gradient(
+    transparent 70%,
+    var(--rose) 70% 87%,
+    transparent 87%
+  );
+}
+.primary,
+header > button,
+.pink {
+  background: var(--pond);
+  color: white;
+  border-radius: 3px;
+  padding: 11px 26px;
+}
+.primary:hover,
+header > button:hover {
+  background: #103e3d;
+  color: white;
+}
+.pink {
+  background: #f0c3ca;
+  color: #6c233d;
+}
+main {
+  width: 78%;
+  min-height: 64vh;
+  margin: max(12px, calc(14vh - 86px)) auto 8vh;
+  padding: 32px 44px 40px;
+  border-radius: 5px;
+  outline: 1px solid #dcd1b9;
+  outline-offset: -8px;
+}
+
+h1,
+h2 {
+  font: normal 51px/1.22 Vibes;
+  margin: 0;
+}
+h2 {
+  font-size: 43px;
+}
+.right {
+  margin-left: auto;
+}
+.wrap,
+.center,
+.checks {
+  flex-wrap: wrap;
+}
+.center,
+.checks {
+  justify-content: center;
+}
+small,
+.sub,
+label,
+.grammar {
+  font-size: 14px;
+  color: #475f59;
+}
+label {
+  display: block;
+  margin: 11px 0 3px;
+}
+.row,
+header {
+  justify-content: space-between;
+}
+.row {
+  flex-wrap: wrap;
+}
+dialog {
+  border: none;
+  color: inherit;
+  width: min(640px, 95vw);
+  padding: 32px 44px;
+  outline: 1px solid #dcd1b9;
+  outline-offset: -8px;
+}
+dialog::backdrop {
+  background: #15333277;
+}
+fieldset {
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+label {
+  flex: 1;
+  min-width: 130px;
+}
+select,
+input,
+textarea {
+  display: block;
+  width: 100%;
+  border-bottom: 1px solid var(--rule);
+  padding: 9px 3px;
+  font-size: 17px;
+  color: var(--ink);
+}
+option {
+  background: var(--paper);
+}
+main {
+  overflow: auto;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 30px;
+  text-align: left;
+}
+td,
+th {
+  padding: 14px 8px;
+  border-bottom: 1px solid #a7b2a280;
+  overflow-wrap: anywhere;
+}
+th {
+  font-size: 14px;
+  white-space: nowrap;
+  background: #e1ece3;
+  font-weight: 500;
+}
+td:first-child,
+td:nth-child(2) {
+  font: 21px Georgia;
+}
+small {
+  display: block;
+  white-space: pre-wrap;
+}
+.empty {
+  text-align: center;
+  margin: 10vh auto;
+  font: 23px Georgia;
+}
+fieldset button {
+  float: right;
+  margin-top: 18px;
+}
+[role="alert"] {
+  color: #93244a;
+}
+
+.study {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 31%;
+  gap: 4%;
+  align-items: center;
+  min-height: max(425px, 64vh - 72px);
+}
+.study section {
+  text-align: center;
+}
+.study aside {
+  border-left: 1px solid var(--rule);
+  padding-left: 10%;
+}
+.study fieldset {
+  float: none;
+}
+.study fieldset button {
+  float: none;
+  padding: 6px;
+  margin: 0;
+}
+.study hr {
+  border: 0;
+  border-top: 1px solid var(--rule);
+  margin-top: 22px;
+}
+.face {
+  outline: none;
+  overflow-wrap: anywhere;
+  min-height: 342px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+.face form {
+  width: min(365px, 58%);
+  margin-left: 14%;
+}
+.face form button {
+  margin-top: 17px;
+}
+.word {
+  font: clamp(44px, 6vw, 92px)/1.15 Georgia;
+}
+.answer {
+  font: 30px Georgia;
+}
+.good {
+  color: #13644f;
+}
+.bad {
+  color: #a33556;
+}
+.chart {
+  height: 190px;
+  display: flex;
+  align-items: end;
+  gap: 5px;
+  border-bottom: 1px solid var(--rule);
+  margin: 20px auto 8px;
+}
+.chart div {
+  flex: 1;
+  background: #488579;
+  border-radius: 4px 4px 0 0;
+}
+.chart div:last-child {
+  background: #ce708d;
+}
+@media (max-width: 1000px) {
+  main {
+    width: 94%;
+  }
+  header {
+    padding: 0 2%;
+  }
+  .study {
+    grid-template-columns: minmax(0, 1fr) 35%;
+  }
+  .study aside {
+    padding-left: 6%;
+  }
+}
+
+:global(#root):has(.study) {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+header {
+  flex: none;
+}
+main:has(.study) {
+  position: relative;
+  margin-block: auto;
+  overflow: visible;
+}
+main:has(.study)::before {
+  content: "";
+  position: absolute;
+  left: -10.9vw;
+  bottom: max(-3.6vw, -58px);
+  width: min(25vw, 405px);
+  aspect-ratio: 1.5;
+  background: url(/lily.png) center bottom/contain no-repeat;
+  pointer-events: none;
+}
+.study section {
+  position: relative;
+  min-width: 0;
+}
+.study aside label {
+  font-size: 0;
+  margin: 0;
+}
+.study aside select {
+  padding: 15px 0;
+}
+.study aside .row button {
+  padding: 5px;
+}
+.study aside b {
+  font: 22px Georgia;
+}
+.switch {
+  justify-content: space-around;
+  margin: 12px 0 18px;
+}
+.switch button {
+  flex: 1;
+  white-space: nowrap;
+}
+.face form input {
+  margin-top: 17px;
+  font: 24px Georgia;
+  border-color: var(--ink);
+}
+input:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--pond);
+  box-shadow: 0 1px var(--pond);
+}
+.face form .primary {
+  min-width: min(210px, 100%);
+}
+.face small[role="alert"],
+.good,
+.bad {
+  display: inline-block;
+  background: #f7d8dc;
+  color: #7c2845;
+  padding: 6px 14px;
+  border-radius: 18px;
+  margin-top: 8px;
+  max-width: 100%;
+}
+.good {
+  background: #d3e9d7;
+  color: #154835;
+}
+.face:has(.answer) .word {
+  font-size: clamp(40px, 5vw, 76px);
+}
+.face > * {
+  max-width: 100%;
+}
+.face [aria-live] {
+  width: 72%;
+  margin-left: 10%;
+}
+tbody tr:hover {
+  background: #fbece8;
+}
+main:has(.chart) .row p {
+  flex: 1;
+  align-self: stretch;
+  border-top: 4px solid #e194a4;
+  padding-top: 13px;
+}
+main:has(.chart) .row p:nth-child(2) {
+  border-color: #689683;
+}
+main:has(.chart) .row p:nth-child(3) {
+  border-color: #ae9bc8;
+}
+main:has(.chart) .row p:nth-child(4) {
+  border-color: #dfb95c;
+}
+.chart {
+  background: repeating-linear-gradient(
+    0deg,
+    #d3d8cd 0 1px,
+    transparent 1px 49px
+  );
+}
+@media (max-width: 1100px), (max-height: 720px), (min-aspect-ratio: 2/1) {
+  main:has(.study)::before {
+    display: none;
+  }
+  .face form {
+    margin: 0;
+    width: min(395px, 90%);
+  }
+}
+@media (max-width: 1100px) {
+  main {
+    width: 94%;
+    padding: 26px;
+  }
+  header {
+    padding: 0 3%;
+  }
+}
+@media (max-width: 760px) {
+  header {
+    height: auto;
+    flex-wrap: wrap;
+    gap: 0;
+    padding: 8px 4%;
+  }
+  header strong {
+    font-size: 45px;
+  }
+  nav {
+    order: 3;
+    width: 100%;
+    justify-content: space-around;
+  }
+  nav button {
+    font-size: 27px;
+  }
+  .study {
+    display: block;
+  }
+  .study aside {
+    padding: 16px 0 0;
+    border: 0;
+    border-top: 1px solid var(--rule);
+  }
+  main:has(.study) {
+    margin-block: 18px;
+  }
+  main:has(.chart) .row p {
+    min-width: 120px;
+  }
+}
+
+.study section > .row span {
+  font: 17px Georgia;
+}
+.face form select {
+  margin-top: 10px;
+}
+.face:has(form) .word {
+  margin-top: 12px;
+}
+.face:has(form:has(select)) .word {
+  margin-top: 0;
+}
+.study aside p {
+  margin: 17px 0;
+}
+.study fieldset {
+  min-width: 0;
+}
+.study .empty {
+  padding-inline: 6%;
+}
+@media (min-width: 1101px) and (min-height: 721px) and (max-aspect-ratio: 2/1) {
+  .face:has([aria-live]) {
+    padding-bottom: 16px;
+  }
+  .face [aria-live] small {
+    max-height: 8em;
+    overflow: auto;
+  }
+}

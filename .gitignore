@@ -1,0 +1,8 @@
+/Codex/
+node_modules/
+dist/
+*.sqlite*
+*.db*
+backups/
+*.log
+.env

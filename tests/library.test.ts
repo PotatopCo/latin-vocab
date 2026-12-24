@@ -63,6 +63,7 @@ test("save, reopen, edit one sense, restore backup", async (t) => {
         ...word,
         latin: "flōs",
         english: "flower",
+        cognates: "floral, florist",
         part: "Noun",
         irregular: "line 1\nline 2",
       },
@@ -70,6 +71,7 @@ test("save, reopen, edit one sense, restore backup", async (t) => {
     )
   ).json();
   assert.equal(edited.requiredCase, "");
+  assert.equal(edited.cognates, "floral, florist");
   const expected = [edited, b];
   assert.deepEqual(JSON.parse(JSON.stringify(library.all())), expected);
   for (let i = 1; i <= 8; i++)

@@ -34,6 +34,7 @@ export const cases = [
 export const blank = {
   latin: "",
   english: "",
+  cognates: "",
   part: "Noun",
   chapter: 1,
   gender: "",
@@ -76,6 +77,7 @@ export function validate(input: unknown): Draft {
   return {
     latin,
     english: meanings.join(", "),
+    cognates: field("cognates"),
     part,
     chapter,
     gender: field("gender", genders),

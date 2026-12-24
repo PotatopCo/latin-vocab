@@ -54,6 +54,18 @@ try {
   ]) {
     await page.setViewportSize({ width, height });
     await capture("layout" + width);
+    const centers = await page
+      .locator(
+        "main section > button, main section form input, main section form button",
+      )
+      .evaluateAll((nodes) =>
+        nodes.map((node) => {
+          const { x, width } = node.getBoundingClientRect();
+          return x + width / 2;
+        }),
+      );
+    assert.equal(centers.length, 3);
+    assert.ok(Math.max(...centers) - Math.min(...centers) < 1);
     const box = await page.locator("main").boundingBox();
     assert.ok(box && Math.abs(box.y * 2 + box.height - height - 86) < 2);
     assert.ok(

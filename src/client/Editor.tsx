@@ -115,6 +115,7 @@ export function Editor({ initial, close, saved }: Props) {
             {word.part === "Preposition" &&
               field("requiredCase", "Required case", cases)}
           </div>
+          {field("cognates", "English cognates")}
           {field("note", "Usage note")}
           {field("irregular", "Irregular conjugations or declensions")}
           {error && <p role="alert">{error}</p>}

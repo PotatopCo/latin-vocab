@@ -273,8 +273,9 @@ fieldset button {
   gap: 16px;
 }
 .face form {
-  width: min(365px, 58%);
-  margin-left: 14%;
+  width: min(365px, 52%);
+  display: grid;
+  justify-items: center;
 }
 .face form button {
   margin-top: 17px;
@@ -339,8 +340,8 @@ main:has(.study)::before {
   content: "";
   position: absolute;
   left: -10.9vw;
-  bottom: max(-3.6vw, -58px);
-  width: min(25vw, 405px);
+  bottom: max(-3.3vw, -56px);
+  width: min(23vw, 390px);
   aspect-ratio: 1.5;
   background: url(/lily.png) center bottom/contain no-repeat;
   pointer-events: none;
@@ -371,7 +372,8 @@ main:has(.study)::before {
   white-space: nowrap;
 }
 .face form input {
-  margin-top: 17px;
+  margin-top: 12px;
+  text-align: center;
   font: 24px Georgia;
   border-color: var(--ink);
 }
@@ -407,7 +409,6 @@ textarea:focus {
 }
 .face [aria-live] {
   width: 72%;
-  margin-left: 10%;
 }
 tbody tr:hover {
   background: #fbece8;
@@ -486,10 +487,14 @@ main:has(.chart) .row p:nth-child(4) {
   }
 }
 
+.study section > .row button {
+  padding-inline: 0;
+}
 .study section > .row span {
   font: 17px Georgia;
 }
 .face form select {
+  text-align: center;
   margin-top: 10px;
 }
 .face:has(form) .word {
@@ -515,4 +520,10 @@ main:has(.chart) .row p:nth-child(4) {
     max-height: 8em;
     overflow: auto;
   }
+}
+
+.cognates {
+  margin-top: 10px;
+  font: 17px/1.4 Georgia;
+  color: var(--pond);
 }

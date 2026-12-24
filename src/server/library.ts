@@ -19,15 +19,20 @@ CREATE INDEX reviews_entry ON reviews(entry);
 CREATE INDEX reviews_day ON reviews(day);
 PRAGMA user_version=2;
 COMMIT;`);
-  else if (version !== 2) throw Error("Unsupported database version");
+  if (version === 0 || version === 1 || version === 2)
+    db.exec(`BEGIN;
+ALTER TABLE entries ADD COLUMN cognates TEXT NOT NULL DEFAULT '';
+PRAGMA user_version=3;
+COMMIT;`);
+  else if (version !== 3) throw Error("Unsupported database version");
   const list =
     db.prepare(`SELECT e.*,group_concat(m.meaning, ', ' ORDER BY m.position) AS english
  FROM entries e JOIN meanings m ON e.id=m.entry GROUP BY e.id ORDER BY e.id`);
   const insert = db.prepare(
-    "INSERT INTO entries(latin,part,chapter,gender,declension,requiredCase,note,irregular) VALUES(?,?,?,?,?,?,?,?)",
+    "INSERT INTO entries(latin,part,chapter,gender,declension,requiredCase,note,irregular,cognates) VALUES(?,?,?,?,?,?,?,?,?)",
   );
   const update = db.prepare(
-    "UPDATE entries SET latin=?,part=?,chapter=?,gender=?,declension=?,requiredCase=?,note=?,irregular=? WHERE id=?",
+    "UPDATE entries SET latin=?,part=?,chapter=?,gender=?,declension=?,requiredCase=?,note=?,irregular=?,cognates=? WHERE id=?",
   );
   const meaning = db.prepare("INSERT INTO meanings VALUES(?,?,?)");
   function save(word: Draft, id?: number) {
@@ -40,6 +45,7 @@ COMMIT;`);
       requiredCase,
       note,
       irregular,
+      cognates,
       english,
     } = word;
     const values = [
@@ -51,6 +57,7 @@ COMMIT;`);
       requiredCase,
       note,
       irregular,
+      cognates,
     ];
     db.exec("BEGIN IMMEDIATE");
     try {

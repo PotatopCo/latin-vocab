@@ -24,7 +24,18 @@ try {
   await click("＋ Add word");
   await page.getByLabel("Latin", { exact: true }).fill("in");
   await page.getByLabel("English meanings").fill("into, onto");
+  await page.getByLabel("English cognates").fill("inside, inward");
+  const memoryAid = page.getByText(/English cognates · inside, inward/);
   const dialog = page.getByRole("dialog");
+  async function checkOptionalFields() {
+    const labels = await dialog.locator("label").allInnerTexts();
+    assert.deepEqual(labels.slice(-3), [
+      "English cognates",
+      "Usage note",
+      "Irregular conjugations or declensions",
+    ]);
+  }
+  await checkOptionalFields();
   await dialog.getByLabel("Part of speech").selectOption("Preposition");
   await dialog.getByLabel("Required case").selectOption("Accusative");
   await click("Save word");
@@ -32,6 +43,7 @@ try {
   await input.waitFor();
   await key("Enter");
   await page.getByText("Add your translation", { exact: false }).waitFor();
+  assert.equal(await memoryAid.count(), 0);
   await input.fill("into");
   await key("Enter");
   await page.getByText("Pick a case", { exact: false }).waitFor();
@@ -45,7 +57,22 @@ try {
   });
   await input.press("Enter");
   await click("Retry");
-  await page.getByRole("button", { name: "Next" }).waitFor();
+  await memoryAid.waitFor();
+  const next = page.getByRole("button", { name: "Next" });
+  await next.waitFor();
+  const centers = await Promise.all(
+    [
+      page.getByText("in", { exact: true }),
+      page.getByText("into, onto", { exact: true }),
+      memoryAid,
+      next,
+    ].map(async (item) => {
+      const box = await item.boundingBox();
+      assert.ok(box);
+      return box.x + box.width / 2;
+    }),
+  );
+  assert.ok(Math.max(...centers) - Math.min(...centers) < 1);
   await key("Enter");
   await input.waitFor();
   await click("Latin → English");
@@ -54,13 +81,23 @@ try {
   await page.getByRole("button", { name: "English → Latin" }).waitFor();
   await page.getByRole("button", { name: "Reveal" }).waitFor();
   await page.getByText("into, onto", { exact: true }).click();
+  assert.equal(await memoryAid.count(), 0);
   await key("Space");
+  await memoryAid.waitFor();
   await page.getByText("Got it", { exact: false }).waitFor();
   await key("ArrowLeft");
   await page.getByRole("button", { name: "Reveal" }).waitFor();
   await click("Vocabulary");
   await page.getByText("1 / 2").waitFor();
   await page.reload();
+  await click("Edit");
+  await dialog.waitFor();
+  await checkOptionalFields();
+  assert.equal(
+    await dialog.getByLabel("English cognates").inputValue(),
+    "inside, inward",
+  );
+  await page.keyboard.press("Escape");
   await click("Activity");
   await page.getByText("Total reviews").waitFor();
   assert.equal(db.db.prepare("SELECT count(*) n FROM reviews").get()?.n, 2);

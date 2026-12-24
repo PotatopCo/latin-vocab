@@ -274,6 +274,11 @@ function Card({
               .filter(Boolean)
               .join(" · ")}
           </small>
+          {word.cognates && (
+            <small className={s.cognates}>
+              <strong>English cognates</strong> · {word.cognates}
+            </small>
+          )}
           {result && (
             <p>
               <span className={result.translation ? s.good : s.bad}>
